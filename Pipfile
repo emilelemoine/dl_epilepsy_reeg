@@ -1,0 +1,36 @@
+
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+
+[dev-packages]
+pytest = "*"
+pyright = "*"
+ipython = "*"
+ipdb = "*"
+cython = "*"
+debugpy = "*"
+ipykernel = "*"
+xlrd = "*"
+jupyter = "*"
+pyreadline = "*"
+epc = "*"
+importmagic = "*"
+isort = "*"
+flake8 = "*"
+autoflake = "*"
+black = "*"
+coverage = "*"
+autopep8 = "*"
+pydocstyle = "*"
+python-lsp-server = {extras = ["all"], version = "*"}
+
+[requires]
+python_version = "3.9.10"
+
+[pipenv]
+allow_prereleases = true
+
