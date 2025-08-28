@@ -1,16 +1,16 @@
-# Machine-learning for the prediction of one-year seizure recurrence based on routine electroencephalography
+# DeepEpilepsy: Improving diagnostic accuracy of routine EEG for epilepsy using deep learning
 
-Link to article: [Machine-learning for the prediction of one-year seizure recurrence based on routine electroencephalography](https://www.nature.com/articles/s41598-023-39799-8).
+Link to article: [Improving diagnostic accuracy of routine EEG for epilepsy using deep learning](https://academic.oup.com/braincomms/advance-article/doi/10.1093/braincomms/fcaf319/8240832?utm_source=advanceaccess&utm_campaign=braincomms&utm_medium=email).
 
-By [Émile Lemoine](https://www.researchgate.net/profile/Emile-Lemoine-2),<sup>1,2,3</sup> Denahin Toffa,<sup>1,3</sup> Geneviève-Pelletier McDuff,<sup>1,3</sup> An Qi Xu,<sup>3</sup> Mezen Jemel,<sup>1,3</sup> Jean-Daniel Tessier,<sup>1,3</sup> Frédéric Lesage,<sup>2,4</sup> Dang Khoa Nguyen,<sup>1,3</sup> and Elie Bou Assi.<sup>1,3</sup>
+By [Émile Lemoine](https://www.researchgate.net/profile/Emile-Lemoine-2),<sup>1,2,3</sup> Denahin Toffa,<sup>1,3</sup> An Qi Xu,<sup>3</sup> Jean-Daniel Tessier,<sup>1,3</sup> Mezen Jemel,<sup>1,3</sup> Frédéric Lesage,<sup>2,4</sup> Dang Khoa Nguyen,<sup>1,3</sup> and Elie Bou Assi.<sup>1,3</sup>
 
 <sup>1</sup>Department of Neurosciences, Université de Montréal, Montréal, Qc, Canada. <sup>2</sup>Institute of Biomedical Engineering, École Polytechnique de Montréal, Montréal, Qc, Canada. <sup>3</sup> Centre de Recherche du CHUM (CRCHUM), Montréal, Qc, Canada. <sup>4</sup> Centre de Recherche de l’institut de Cardiologie de Montréal, Montréal, Qc, Canada.
 
-![EEG processing](./Figures/EEG_processing.png)
+![EEG processing](./Figures/ViT_architecture.png)
 
 ## Abstract
 
-Predicting seizure recurrence risk is critical to the diagnosis and management of epilepsy. Routine electroencephalography (EEG) is a cornerstone of the estimation of seizure recurrence risk. However, EEG interpretation relies on the visual identification of interictal epileptiform discharges (IEDs) by neurologists, with limited sensitivity. Automated processing of EEG could increase its diagnostic yield and accessibility. The main objective was to develop a prediction model based on automated EEG processing to predict one‑year seizure recurrence in patients undergoing routine EEG. We retrospectively selected a consecutive cohort of 517 patients undergoing routine EEG at our institution (training set) and a separate, temporally shifted cohort of 261 patients (testing set). We developed an automated processing pipeline to extract linear and non‑linear features from the EEGs. We trained machine learning algorithms on multichannel EEG segments to predict one‑year seizure recurrence. We evaluated the impact of IEDs and clinical confounders on performances and validated the performances on the testing set. The receiver operating characteristic area‑under‑the‑curve for seizure recurrence after EEG in the testing set was 0.63 (95% CI 0.55–0.71). Predictions were still significantly above chance in EEGs with no IEDs. Our findings suggest that there are changes other than IEDs in the EEG signal embodying seizure propensity.
+The yield of routine EEG to diagnose epilepsy is limited by low sensitivity and the potential for misinterpretation of interictal epileptiform discharges. Our objective is to develop, train, and validate a deep learning model that can identify epilepsy from routine EEG recordings, complementing traditional interpretation based on identifying interictal discharges. This is a retrospective cohort study of diagnostic accuracy. All consecutive patients undergoing routine EEG at our tertiary care center between January 2018 and September 2019 were included. EEGs recorded between July 2019 and September 2019 constituted a temporally shifted testing cohort. The diagnosis of epilepsy was established by the treating neurologist at the end of the available follow-up period, based on clinical file review. Original EEG reports were reviewed for IEDs. We developed seven novel deep learning models based on Vision Transformers and Convolutional Neural Networks, training them to classify raw EEG recordings. We compared their performance to interictal discharge-based interpretation and two previously proposed machine learning methods. The study included 948 EEGs from 846 patients (820 EEGs/728 patients in training/validation, 128 EEGs/118 patients in testing). Median follow-up was 2.2 years and 1.7 years in each cohort, respectively. Our flagship Vision Transformer model, DeepEpilepsy, achieved an area under the receiver operating characteristic curve of 0.76 (95% confidence interval: 0.69–0.83), outperforming interictal discharge-based interpretation (0.69; 0.64–0.73) and previous methods. Combining DeepEpilepsy with interictal discharges increased the performance to 0.83 (0.77–0.89). DeepEpilepsy can identify epilepsy on routine EEG independently of interictal discharges, suggesting that deep learning can detect novel EEG patterns relevant to epilepsy diagnosis. Further research is needed to understand the exact nature of these patterns and evaluate the clinical impact of this increased diagnostic yield in specific settings.
 
 ## Information
 
@@ -23,18 +23,18 @@ For any questions, please contact the corresponding author or submit an issue.
 ## References
 
 ```bibtex
-@article{lemoine2023b,
-  title = {Machine-Learning for the Prediction of One-Year Seizure Recurrence Based on Routine Electroencephalography},
-  author = {Lemoine, Émile and Toffa, Denahin and Pelletier-Mc Duff, Geneviève and Xu, An Qi and Jemel, Mezen and Tessier, Jean-Daniel and Lesage, Frédéric and Nguyen, Dang K. and Bou Assi, Elie},
-  date = {2023-08-04},
-  journaltitle = {Scientific Reports},
-  volume = {13},
-  number = {1},
-  pages = {12650},
-  issn = {2045-2322},
-  doi = {10.1038/s41598-023-39799-8},
-  url = {https://www.nature.com/articles/s41598-023-39799-8},
+@article{10.1093/braincomms/fcaf319,
+    author = {Lemoine, Émile and Toffa, Denahin and Xu, An Qi and Tessier, Jean-Daniel and Jemel, Mezen and Lesage, Frédéric and Nguyen, Dang K and Bou Assi, Elie},
+    title = {Improving diagnostic accuracy of routine EEG for epilepsy using deep learning},
+    journal = {Brain Communications},
+    pages = {fcaf319},
+    year = {2025},
+    month = {08},
+    issn = {2632-1297},
+    doi = {10.1093/braincomms/fcaf319},
+    url = {https://doi.org/10.1093/braincomms/fcaf319},
+    eprint = {https://academic.oup.com/braincomms/advance-article-pdf/doi/10.1093/braincomms/fcaf319/64127494/fcaf319.pdf},
 }
 ```
 
-Lemoine, É., Toffa, D., Pelletier-Mc Duff, G. et al. Machine-learning for the prediction of one-year seizure recurrence based on routine electroencephalography. Sci Rep 13, 12650 (2023). https://doi.org/10.1038/s41598-023-39799-8
+Émile Lemoine, Denahin Toffa, An Qi Xu, Jean-Daniel Tessier, Mezen Jemel, Frédéric Lesage, Dang K Nguyen, Elie Bou Assi, Improving diagnostic accuracy of routine EEG for epilepsy using deep learning, Brain Communications, 2025;, fcaf319, https://doi.org/10.1093/braincomms/fcaf319
