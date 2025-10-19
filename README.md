@@ -18,6 +18,59 @@ This repository is for reference purpose only. The code is not actively maintain
 
 The dependencies are based on Python 3.10.6
 
+### Trained Models
+
+The trained DeepEpilepsy models are available on HuggingFace: [https://huggingface.co/emilelemoine/DeepEpilepsy_v1]
+
+#### Usage
+
+``` python
+import torch
+from epileptology.ml.models.transformers import ViT1d
+from epileptology.utils.parsers import parse_config
+
+#Load configuration
+config = parse_config("proj_config.yaml")
+training_config = parse_config(config["data"]["sweep_config"])
+
+# Initialize model (example: DeepEpilepsy-Large-30s)
+
+model_name = "ViT1d_Conv1d_large_50"
+SFREQ = 200
+SEGMENT_DURATION = 30
+model_config = training_config[model_name]["model"]
+model_config.update({
+    "n_class": 2,
+    "n_timepoints": int(SFREQ * SEGMENT_DURATION)
+})
+
+model = ViT1d(**model_config)
+model.load_state_dict(torch.load("path/to/model.pt"))
+model.eval()
+
+# Preprocess EEG (shape: n_channels, n_timepoints)
+def standard_scale(eeg, eps=1e-20):
+    means = eeg.mean(dim=-1, keepdim=True)
+    stds = eeg.std(dim=-1, keepdim=True) + eps
+    return (eeg - means) / stds
+
+# Crop to segment duration and normalize
+eeg_segment = eeg_segment[..., :int(SFREQ * SEGMENT_duration)]
+eeg_segment = standard_scale(eeg_segment).unsqueeze(0)  # Add batch dimension
+
+# Inference
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model.to(device)
+with torch.no_grad():
+    predictions = model(eeg_segment.to(device))
+    probabilities = torch.softmax(predictions, dim=1)
+```
+
+
+**Available models**: DeepEpilepsy (ViT with convolutional tokenizer) with 50 ("Large") or 200 (Small) point patches. Variants for 10- or 30s segments are included. See `proj_config.yaml` and training scripts for model configurations.
+
+**Note**: EEG data must be preprocessed to BIDS format and segmented according to configuration parameters (see scripts for examples on how to define dataloaders).
+
 ## Contact
 
 For any questions, please contact the corresponding author or submit an issue.
