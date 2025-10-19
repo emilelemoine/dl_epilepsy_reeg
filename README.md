@@ -20,7 +20,7 @@ The dependencies are based on Python 3.10.6
 
 ### Trained Models
 
-The trained DeepEpilepsy models are available on HuggingFace: [https://huggingface.co/emilelemoine/DeepEpilepsy_v1]
+The trained DeepEpilepsy models are available on HuggingFace: [emilelemoine/DeepEpilepsy_v1](https://huggingface.co/emilelemoine/DeepEpilepsy_v1)
 
 #### Usage
 
