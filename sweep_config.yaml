@@ -1,0 +1,383 @@
+EEGNet:
+  program: 01-train_baseline.py
+  method: bayes
+  metric:
+    name: val/auroc
+    goal: maximize
+  early_terminate:
+    type: hyperband
+    max_iter: 12
+    s: 2
+  parameters:
+    batch_size:
+      value: 128
+    max_epochs:
+      value: 20
+    optimizer:
+      parameters:
+        lr:
+          distribution: log_uniform_values
+          min: 1e-4
+          max: 1e-1
+        weight_decay:
+          distribution: log_uniform_values
+          min: 0.001
+          max: 0.01
+    model:
+      parameters:
+        n_class:
+          value: 2
+        in_channels:
+          value: 19
+        n_timesamples:
+          value: 2000
+        temporal_filters:
+          values: [8, 16, 32]
+        pointwise_filters:
+          values: [8, 16, 32]
+        depth:
+          values: [2, 4, 8]
+        dropout:
+          distribution: uniform
+          min: 0.5
+          max: 0.9
+
+ShallowConvNet:
+  program: 01-train_baseline.py
+  method: bayes
+  metric:
+    name: val/auroc
+    goal: maximize
+  early_terminate:
+    type: hyperband
+    eta: 2
+    min_iter: 5
+  parameters:
+    batch_size:
+      value: 256
+    max_epochs:
+      value: 40
+    augment_m:
+      values: [2, 4, 6, 8]
+    optimizer:
+      parameters:
+        lr:
+          distribution: log_uniform_values
+          min: 1e-4
+          max: 1e-1
+        weight_decay:
+          distribution: log_uniform_values
+          min: 0.001
+          max: 0.01
+    model:
+      parameters:
+        n_class:
+          value: 2
+        in_channels:
+          value: 19
+        kernel_size:
+          values: [8, 16]
+        space_out_channels:
+          values: [64, 128, 256]
+        time_out_channels:
+          values: [64, 128, 256]
+        pool_output:
+          values: [5, 10, 50, 100]
+        dropout:
+          distribution: uniform
+          min: 0.2
+          max: 0.6
+
+InceptionTime:
+  program: 01-train_baseline.py
+  method: bayes
+  metric:
+    name: val/auroc
+    goal: maximize
+  early_terminate:
+    type: hyperband
+    eta: 2
+    min_iter: 5
+  parameters:
+    batch_size:
+      value: 128
+    max_epochs:
+      value: 40
+    augment_m:
+      values: [2, 4, 6, 8]
+    optimizer:
+      parameters:
+        lr:
+          distribution: log_uniform_values
+          min: 5e-6
+          max: 5e-3
+        weight_decay:
+          distribution: log_uniform_values
+          min: 0.001
+          max: 0.01
+    model:
+      parameters:
+        n_class:
+          value: 2
+        in_channels:
+          value: 19
+        n_timepoints:
+          value: 2000
+        bottleneck_filters:
+          values: [32, 64, 128, 256]
+        conv_filters:
+          values: [32, 64, 128, 256]
+        kernel_size:
+          values: [7, 14, 28, 56]
+        n_blocks:
+          values: [1, 2, 4]
+        dropout:
+          distribution: uniform
+          min: 0.2
+          max: 0.6
+
+ViT:
+  program: 01-train_baseline.py
+  method: bayes
+  metric:
+    name: val/auroc
+    goal: maximize
+  early_terminate:
+    type: hyperband
+    eta: 2
+    min_iter: 5
+  parameters:
+    batch_size:
+      value: 256
+    max_epochs:
+      value: 40
+    clip_grad_norm:
+      value: 1.0
+    augment_m:
+      values: [2, 4, 6, 8]
+    optimizer:
+      parameters:
+        lr:
+          distribution: log_uniform_values
+          min: 1e-5
+          max: 1e-2
+        weight_decay:
+          distribution: log_uniform_values
+          min: 0.001
+          max: 0.01
+    model:
+      parameters:
+        n_class:
+          value: 2
+        in_channels:
+          value: 19
+        n_timepoints:
+          value: 2000
+        patch_size:
+          values: [10, 25, 50, 100]
+        d_model:
+          values: [192, 384]
+        n_heads:
+          values: [2, 3, 4]
+        dim_mlp:
+          values: [256, 512]
+        n_layers:
+          values: [2, 4, 6]
+        emb_dropout:
+          distribution: uniform
+          min: 0.05
+          max: 0.15
+        classifier_dropout:
+          distribution: uniform
+          min: 0.05
+          max: 0.3
+
+SimpleViT:
+  program: 01-train_baseline.py
+  method: bayes
+  metric:
+    name: val/auroc
+    goal: maximize
+  early_terminate:
+    type: hyperband
+    eta: 2
+    min_iter: 5
+  parameters:
+    batch_size:
+      value: 256
+    max_epochs:
+      value: 40
+    clip_grad_norm:
+      value: 1.0
+    augment_m:
+      values: [2, 4, 6, 8]
+    optimizer:
+      parameters:
+        lr:
+          distribution: log_uniform_values
+          min: 1e-5
+          max: 1e-2
+        weight_decay:
+          distribution: log_uniform_values
+          min: 0.001
+          max: 0.05
+    model:
+      parameters:
+        n_class:
+          value: 2
+        in_channels:
+          value: 19
+        patch_size:
+          values: [10, 25, 50, 100]
+        d_model:
+          values: [192, 384]
+        n_heads:
+          values: [2, 3, 4]
+        dim_mlp:
+          values: [256, 512]
+        n_layers:
+          values: [2, 4, 6]
+        emb_dropout:
+          distribution: uniform
+          min: 0.05
+          max: 0.15
+        classifier_dropout:
+          distribution: uniform
+          min: 0.05
+          max: 0.3
+
+CCT:
+  program: 01-train_baseline.py
+  method: bayes
+  metric:
+    name: val/auroc
+    goal: maximize
+  early_terminate:
+    type: hyperband
+    eta: 2
+    min_iter: 5
+  parameters:
+    batch_size:
+      value: 128
+    max_epochs:
+      value: 40
+    clip_grad_norm:
+      value: 1.0
+    augment_m:
+      values: [2, 4, 6, 8]
+    optimizer:
+      parameters:
+        lr:
+          distribution: log_uniform_values
+          min: 1e-5
+          max: 1e-2
+        weight_decay:
+          distribution: log_uniform_values
+          min: 0.001
+          max: 0.01
+    model:
+      parameters:
+        n_class:
+          value: 2
+        in_channels:
+          value: 19
+        n_timepoints:
+          value: 2000
+        embedding_dim:
+          values: [64, 128, 256]
+        n_heads:
+          values: [2, 4]
+        n_layers:
+          values: [2, 4]
+        kernel_size:
+          values: [3, 7, 28, 56]
+
+ConvNeXt:
+  program: 01-train_baseline.py
+  method: bayes
+  metric:
+    name: val/auroc
+    goal: maximize
+  early_terminate:
+    type: hyperband
+    eta: 2
+    min_iter: 5
+  parameters:
+    batch_size:
+      values: [128, 256]
+    max_epochs:
+      value: 40
+    clip_grad_norm:
+      value: 1.0
+    augment_m:
+      values: [2, 4, 6, 8]
+    optimizer:
+      parameters:
+        lr:
+          distribution: log_uniform_values
+          min: 1e-5
+          max: 5e-3
+        weight_decay:
+          distribution: log_uniform_values
+          min: 0.001
+          max: 0.01
+    model:
+      parameters:
+        n_class:
+          value: 2
+        in_channels:
+          value: 19
+        start_depth:
+          values: [1, 2]
+        start_dim:
+          values: [16, 32, 64]
+        emb_scale:
+          values: [2, 4, 8]
+        drop_path_rate:
+          values: [0, 0.05, 0.1]
+
+EEGViT:
+  program: 01-train_baseline.py
+  method: bayes
+  metric:
+    name: val/auroc
+    goal: maximize
+  early_terminate:
+    type: hyperband
+    eta: 2
+    min_iter: 5
+  parameters:
+    batch_size:
+      values: [128, 256]
+    max_epochs:
+      value: 40
+    clip_grad_norm:
+      value: 1.0
+    augment_m:
+      values: [2, 4, 6, 8]
+    optimizer:
+      parameters:
+        lr:
+          distribution: log_uniform_values
+          min: 1e-5
+          max: 1e-2
+        weight_decay:
+          distribution: log_uniform_values
+          min: 0.001
+          max: 0.01
+    model:
+      parameters:
+        n_class:
+          value: 2
+        in_channels:
+          value: 19
+        n_timepoints:
+          value: 2000
+        embedding_dim:
+          values: [64, 128, 256]
+        n_heads:
+          values: [2, 4]
+        n_layers:
+          values: [2, 4]
+        kernel_size:
+          values: [3, 7, 28, 56]

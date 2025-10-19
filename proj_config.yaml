@@ -1,0 +1,53 @@
+project: dl_eeg
+
+data:
+  clinical: "data/redcap_data.feather"
+  train_test_split_date: "2019-07-15"
+  bids_root: "/mnt/c/Users/Public/Datasets/CHUM_EEG_BIDS"
+  dataset_path: "/home/emilelemoine/data/torch_datasets/dl_eeg"
+  markers: "data/features_30.parquet"
+  test_markers: "tests/test_data/test_features.parquet"
+  prediction_path: "Results/randaugm" # TO CHANGE for experience
+  model_path: "Results/sample_size" # TO CHANGE
+  sweep_config: "sweep_config.yaml"
+  outcome: "epilepsy"
+  train_val_split: 0.8
+
+dl:
+  log_period: 600
+  n_epochs: 20
+  lr_scheduler_t_0: 9
+  lr_scheduler_t_mult: 3
+  lr_scheduler_warmup_t: 1000
+  sweep_n_iter: 9
+  randaugm_m: 7
+  experience_id: "randaugm"
+
+models:
+  - ShallowConvNet
+  - ViT1d_Linear_small_200
+  - ViT1d_Linear_large_50
+  - ViT1d_Conv1d_small_200
+  - ViT1d_Conv1d_large_50
+  - ConvNeXt_small
+  - ConvNeXt_large
+  - ConvNeXt_huge
+
+eeg_processing:
+  segment_duration: 30
+  sfreq: 200
+  overlap: 0.95
+
+sample_sizes:
+  - 50
+  - 100
+  - 250
+  - 500
+  - 750
+
+segment_durations:
+  - 5
+  - 10
+  - 30
+  - 45
+  - 60

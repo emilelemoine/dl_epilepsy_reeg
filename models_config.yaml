@@ -1,0 +1,228 @@
+ShallowConvNet:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    kernel_size: 16
+    space_out_channels: 64
+    time_out_channels: 128
+    pool_output: 50
+    dropout: 0.25
+
+InceptionTime_small:
+  batch_size: 128
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.01
+  model:
+    in_channels: 19
+    bottleneck_filters: 64
+    conv_filters: 64
+    kernel_size: 28
+    n_blocks: 1
+
+InceptionTime_large:
+  batch_size: 128
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.01
+  model:
+    in_channels: 19
+    bottleneck_filters: 128
+    conv_filters: 128
+    kernel_size: 14
+    n_blocks: 2
+
+ViT1d_Linear_small_200:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    patch_size: 200
+    tokenizer: "linear"
+    n_layers: 2
+    n_heads: 2
+    dim_hidden: 128
+    dim_mlp: 128
+    dropout: 0.25
+    attention_dropout: 0.25
+
+ViT1d_Linear_large_50:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    patch_size: 50
+    tokenizer: "linear"
+    n_layers: 6
+    n_heads: 8
+    dim_hidden: 512
+    dim_mlp: 512
+    dropout: 0.25
+    attention_dropout: 0.25
+
+ViT1d_Conv1d_small_200:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    patch_size: 200
+    tokenizer: "conv1d"
+    n_layers: 2
+    n_heads: 2
+    dim_hidden: 128
+    dim_mlp: 128
+    dropout: 0.25
+    attention_dropout: 0.25
+
+ViT1d_Conv1d_large_50:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    patch_size: 50
+    tokenizer: "conv1d"
+    n_layers: 6
+    n_heads: 8
+    dim_hidden: 512
+    dim_mlp: 512
+    dropout: 0.25
+    attention_dropout: 0.25
+
+SimpleViT1d_Linear_small_200:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    patch_size: 200
+    tokenizer: "linear"
+    n_layers: 2
+    n_heads: 2
+    dim_hidden: 128
+    dim_mlp: 128
+    dropout: 0.25
+    attention_dropout: 0.25
+
+SimpleViT1d_Linear_large_50:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    patch_size: 50
+    tokenizer: "linear"
+    n_layers: 6
+    n_heads: 8
+    dim_hidden: 512
+    dim_mlp: 512
+    dropout: 0.25
+    attention_dropout: 0.25
+
+SimpleViT1d_Conv1d_small_200:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    patch_size: 200
+    tokenizer: "conv1d"
+    n_layers: 2
+    n_heads: 2
+    dim_hidden: 128
+    dim_mlp: 128
+    dropout: 0.25
+    attention_dropout: 0.25
+
+SimpleViT1d_Conv1d_large_50:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    patch_size: 50
+    tokenizer: "conv1d"
+    n_layers: 6
+    n_heads: 8
+    dim_hidden: 512
+    dim_mlp: 512
+    dropout: 0.25
+    attention_dropout: 0.25
+
+ConvNeXt_small:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    start_depth: 1
+    start_dim: 16
+    emb_scale: 8
+    drop_path_rate: 0.1
+
+ConvNeXt_large:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    start_depth: 2
+    start_dim: 32
+    emb_scale: 4
+    drop_path_rate: 0.1
+
+ConvNeXt_huge:
+  batch_size: 512
+  randaug_m: 7
+  clip_grad_norm: 1.0
+  optimizer:
+    lr: 1.0e-5
+    weight_decay: 0.05
+  model:
+    in_channels: 19
+    start_depth: 3
+    start_dim: 64
+    emb_scale: 4
+    drop_path_rate: 0.1
