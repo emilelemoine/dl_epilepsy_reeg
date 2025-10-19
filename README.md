@@ -16,6 +16,8 @@ The yield of routine EEG to diagnose epilepsy is limited by low sensitivity and 
 
 This repository is for reference purpose only. The code is not actively maintained. We are working on a Python library for the analysis and classification of interictal routine EEG data (not available at the moment).
 
+The dependencies are based on Python 3.10.6
+
 ## Contact
 
 For any questions, please contact the corresponding author or submit an issue.
